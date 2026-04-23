@@ -35,6 +35,9 @@ require('./socket')(io);
 
 const PORT = process.env.PORT || 3000;
 
-server.listen(PORT, '0.0.0.0', () => console.log(`Server started on port ${PORT}`));
+if (process.env.NODE_ENV !== 'production') {
+  server.listen(PORT, '0.0.0.0', () => console.log(`Server started on port ${PORT}`));
+}
 
+// Export the Express API for Vercel
 module.exports = app;

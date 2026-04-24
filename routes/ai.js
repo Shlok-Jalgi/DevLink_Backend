@@ -24,7 +24,11 @@ router.post('/ask', async (req, res) => {
     }
 
     // 2. Real AI call
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "AIzaSyCSVDC8avPpD6gmdwasiaKtDCDIuCudE-0");
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({ msg: 'GEMINI_API_KEY is not configured on the server.' });
+    }
+
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     const result = await model.generateContent(question);
     const response = result.response.text();

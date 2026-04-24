@@ -26,18 +26,21 @@ app.use('/api/chat', require('./routes/chat'));
 // Init Socket.io
 const io = new Server(server, {
   cors: {
-    origin: '*',
+    origin: '*', // In production, you should eventually change this to your frontend URL
     methods: ['GET', 'POST']
   }
 });
 
 require('./socket')(io);
 
-const PORT = process.env.PORT || 3000;
+// 1. Get the PORT from Render's environment
+const PORT = process.env.PORT || 3001;
 
-if (process.env.NODE_ENV !== 'production') {
-  server.listen(PORT, '0.0.0.0', () => console.log(`Server started on port ${PORT}`));
-}
+// 2. YOU MUST ADD THIS: Start the server
+// Use '0.0.0.0' to ensure it accepts external connections from Render
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server is running on port ${PORT}`);
+});
 
-// Export the Express API for Vercel
+// Keep this if you want, but Render relies on the .listen() above
 module.exports = app;

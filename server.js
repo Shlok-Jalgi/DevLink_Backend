@@ -16,12 +16,12 @@ app.use(cors());
 app.use(express.json({ extended: false }));
 
 // Define Routes
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/users', require('./routes/users'));
-app.use('/api/questions', require('./routes/questions'));
-app.use('/api/answers', require('./routes/answers'));
-app.use('/api/ai', require('./routes/ai'));
-app.use('/api/chat', require('./routes/chat'));
+app.use('/auth', require('./routes/auth'));
+app.use('/users', require('./routes/users'));
+app.use('/questions', require('./routes/questions'));
+app.use('/answers', require('./routes/answers'));
+app.use('/ai', require('./routes/ai'));
+app.use('/chat', require('./routes/chat'));
 
 // Init Socket.io
 const io = new Server(server, {
